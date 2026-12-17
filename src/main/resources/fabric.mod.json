@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "flvisual",
+  "version": "${version}",
+  "name": "FL Visual",
+  "description": "FL Visual — клиентский мод визуалов: China Hat, Sky Color, Jump Circles и другое. Меню: Right Shift.",
+  "authors": ["FL"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.flvisual.FLVisual"]
+  },
+  "mixins": ["flvisual.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

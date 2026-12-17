@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.flvisual.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ClientWorldMixin", "BackgroundRendererMixin"],
+  "injectors": { "defaultRequire": 0 }
+}
