@@ -27,9 +27,10 @@ public abstract class ClientWorldMixin {
     }
 
     @Inject(method = "getCloudsColor", at = @At("RETURN"), cancellable = true, require = 0)
-    private void flvisual$cloudsColor(float tickDelta, CallbackInfoReturnable<Integer> cir) {
+    private void flvisual$cloudsColor(float tickDelta, CallbackInfoReturnable<Vec3d> cir) {
         SkyColorModule m = ModuleManager.get(SkyColorModule.class);
         if (m == null || !m.isEnabled() || !m.clouds.get()) return;
-        cir.setReturnValue(0xFF000000 | (m.resolveClouds() & 0xFFFFFF));
+        int c = m.resolveClouds();
+        cir.setReturnValue(new Vec3d(((c >> 16) & 255) / 255.0, ((c >> 8) & 255) / 255.0, (c & 255) / 255.0));
     }
 }
