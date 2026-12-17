@@ -57,7 +57,7 @@ public class FLScreen extends Screen {
         }
     }
 
-    @Override public boolean shouldPause() { return false; }
+    @Override public boolean shouldPause() { return false; }    @Override public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) { }
 
     @Override
     public void removed() { ConfigManager.save(); }
